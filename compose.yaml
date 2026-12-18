@@ -1,0 +1,16 @@
+services:
+  ops-agent:
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: linux-container-ops-agent
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - /run/podman/podman.sock:/run/podman/podman.sock:ro
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
+    security_opt:
+      - label=disable
+    restart: unless-stopped
